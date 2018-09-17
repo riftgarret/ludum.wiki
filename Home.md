@@ -1,3 +1,11 @@
-Welcome to the ludum wiki! The name Ludum is latin for game and is used 
+Welcome to the ludum wiki! The name Ludum is latin for game and is the Lorem Ipsum place holder until we establish a real one.
 
-Here it is..
+## Development
+* [Getting started]
+* [Testing]
+* [Building]
+
+## Concept
+* [Free flowing ideas]
+* [Art assets]
+* [Battle system]
