@@ -4,7 +4,7 @@ Welcome to the ludum wiki! The name Ludum is latin for game and is the Lorem Ips
 * [Wiki Markdown syntax cheat-sheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) for quick reference guide for writing wiki markdown.
 
 ## Development
-* [Getting started]
+* [Getting started](./Getting-Started-Development)
 * [Testing]
 * [Building]
 
