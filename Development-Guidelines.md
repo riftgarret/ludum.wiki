@@ -1,4 +1,4 @@
-# Game architecture
+# Architecture overview
 ## Organization
 Our existing library of code has two focal points:
 * Rift's [previous game project](https://github.com/riftgarret/alphac) has extensive implementation of battle flow/control.
