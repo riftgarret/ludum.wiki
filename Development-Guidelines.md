@@ -69,4 +69,8 @@ The `MonoBehavior` script acts as a system delegate or owner for lack of a bette
 Models that need to be generated within the Unity editor require a bit of work and consistency for sake of understanding. While most Models are simple in definition, they are complex to setup and create and manage within the Unity framework. Lets take for example `Equipment` this is a simple class that contains attributes for equipment. How do we get this into the game? How can we test this? How can we modify each individual instance if their is some sort of equipment augmentation in the game? How can we do this and still have extensibility?
 
 Im suggesting the approach in which we create 3 different classes that represent this state that should go through Unity:
-* interface out what you `IEquipment`
+* `ModelSO` This is the model's `ScriptedObject` which will exist in the editor. 
+* `Model`. This is the model's non-scripted form that will be generated from the SO. 
+* `ModelExt` This should be a property that encapsulates all properties that belong to the Model that are not handled by the scripted object. 
+
+This allows us to recreate this complete model later if we save it by restoring the `Model` from the `ModelSO` then attaching the previously saved state. The ModelSO should have a method called `Model Extract()` allowing a recursive behavior of multiple scripted objects nested within each to be able to generate a normal version of its class through its process.
