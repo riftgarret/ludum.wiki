@@ -1,1 +1,1 @@
-* [Targeting Workflow](./components/targeting-workflow)
+* [Targeting Workflow](./targeting-workflow)
