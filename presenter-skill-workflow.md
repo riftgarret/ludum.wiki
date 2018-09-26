@@ -1,0 +1,7 @@
+![Skill Workflow](https://cdn.discordapp.com/attachments/228996535881433089/494552310291234827/unknown.png)
+## Overview
+1. (up flow) As `Update()` loop is processed from the Unity script. The **BattlePresenter** will forward those delta updates to push up to the **BattleAction**. 
+2. (down flow) In the scenario that the previous **IBattleAction** notifies that it needs an assigned action, the **BattleEntity** will notify down the chain that it requires a skill.
+3. (down flow) when that chain of notification reaches the **BattlePresenter**, the **BattlePresenter** will then queue the **BattleEntity** into its **actionRequiredQueue**. This will not be processed on this delta update from the presenter and will be processed before the next run loop in the next `Monobehaviour.Update()` call.
+4. (up flow) On the next `Monobehaviour.Update()`, for each **BattleEntity** that exists in that queue, attempt to process it by checking its type whether it is a **PC** or **Enemy**. 
+5. (up flow - isPC: NO) If the case that it is an **Enemy**, we process it by sending its **EnemyBattleEntity** into the **AISkillResolver**. This resolves how enemy skills and targeting is assigned. Read more about it [here](./
