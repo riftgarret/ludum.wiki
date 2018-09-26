@@ -1,2 +1,3 @@
 * [Presenter Components](./presenter-components)
-* [Targeting Workflow](./targeting-workflow)
+* [Enemy Targeting Workflow](./enemy-targeting-workflow)
+* [PC Targeting Workflow](./pc-targeting-workflow)
