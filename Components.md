@@ -2,6 +2,7 @@
 * [Presenter Components](./presenter-components)
 * [Presenter Skill assignment workflow](./presenter-skill-workflow)
 
-## Targeting
+## Skills
+* [Targeting Rules](./skill-rules)
 * [Enemy Targeting Workflow](./enemy-targeting-workflow)
 * [PC Targeting Workflow](./pc-targeting-workflow)
