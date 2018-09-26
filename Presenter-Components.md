@@ -4,7 +4,7 @@
 The PC Decision Manager is responsible for handling the state machine thats tied in with the UI for when a user needs to input a decision for a character. There are currently 2 Phases for making a decision: **SKILL** selection and **TARGET** selection. Once a skill has been selected, it will report back to the `BattlePresenter` and will be forwarded down the `BattleEntityManager` to be assigned as that PC's `BattleEntity.Action`
 
 ## `BattleEntityManager`
-The Battle Entity Manager is responsible for managing the organization and filtering of all entities on the battle field. 
+The Battle Entity Manager is responsible for managing the organization and filtering of all entities on the battle field. Mostly provides a way to grab different target groups of enemies such as by row or all enemies or all pcs.
 
 ### `BattleEntity -> (PCBattleEntity, EnemyBattleEntity)`
 These encapsulate the battle properties that are assigned to the characters in this battle such as Buffs, Actions, Hps. The action portion is its own component as a `IBattleAction` due to the complexity of managing its turn state as the game progresses.
