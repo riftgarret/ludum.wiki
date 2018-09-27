@@ -10,3 +10,6 @@
 * [Targeting Rules](./Skill-Rules)
 * [Enemy Targeting Workflow](./enemy-targeting-workflow)
 * [PC Targeting Workflow](./pc-targeting-workflow)
+
+# Text Log
+* [Combat Log](./combat-log)
