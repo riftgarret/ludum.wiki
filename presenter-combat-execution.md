@@ -64,7 +64,7 @@ Finally we complete the builder by passing the **EntityCombatResolver** instance
 
 Once the CombatOperation.Builder is complete by calling the `.Build(src, dest)`. This creates a fully prepared set of calculations that have been yet to be calculated and await merely the `CombatOperation.Execute()` method in which the src and dest will be passed to each logic blob to be calculated.
 
-### EntityCombatResolver
+### **[EntityCombatResolver]**
 This class mainly takes the **BattleEntity** and takes a snapshot of all stats, buff, equipment for making the calulations. These snapshots are done by wrapping all types of volatile properties like buffs or stats into a **CombatNode**.
 
 Additionally when creating the src BattleEntity, we attempt to also pass in the skill information to be turned into a combat node for sake of allowing the skill to add its own properties to the captured node information.
