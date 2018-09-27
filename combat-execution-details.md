@@ -57,6 +57,9 @@ This class mainly takes the **BattleEntity** and takes a snapshot of all stats, 
 
 Additionally when creating the src BattleEntity, we attempt to also pass in the skill information to be turned into a combat node for sake of allowing the skill to add its own properties to the captured node information.
 
+### **[CombatNode]**
+The combat node is simply a wrapper around anything that can contribute a stat to a combat operation. Such as hit chance, or magic, or water def. When creating the snap shot, combat nodes from the battle entity are created and aggregated together for a total stat calculation separating the 'scale' from the 'additive' properties.
+
 ### TLDR; KMS
 
 
