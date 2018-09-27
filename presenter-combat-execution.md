@@ -13,6 +13,9 @@ The intention of ICombatEvents is to allow other subsystems to notify and react 
 
 More details see: [Combat Execution Details](./combat-execution-details)
 
+Additional example of stat breakdown from mouse hover:
+![stat mouse hover](https://cdn.discordapp.com/attachments/491363743637307403/494937469880369152/Screen_Shot_2018-09-27_at_11.24.09_AM.png)
+
 [ICombatLogic]: ../blob/develop/App/BattleSystem/Combat/Operation/Result/ICombatLogic.cs
 [LogicBlob]: ../blob/develop/App/BattleSystem/Combat/Operation/CombatOperation.cs#L176
 [CombatOperation]: ../blob/develop/App/BattleSystem/Combat/Operation/CombatOperation.cs
