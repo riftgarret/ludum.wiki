@@ -75,7 +75,9 @@ Additionally when creating the src BattleEntity, we attempt to also pass in the 
 [ICombatLogic]: ../blob/develop/App/BattleSystem/Combat/Operation/Result/ICombatLogic.cs
 [LogicBlob]: ../blob/develop/App/BattleSystem/Combat/Operation/CombatOperation.cs#L176
 [CombatOperation]: ../blob/develop/App/BattleSystem/Combat/Operation/CombatOperation.cs
+[ICombatOperation]: ../blob/develop/App/BattleSystem/Combat/Operation/ICombatOperation.cs
 [CombatNode]: ../blob/develop/App/BattleSystem/Combat/CombatNode/ICombatNode.cs
 [EntityCombatResolver]: ../blob/develop/App/BattleSystem/Combat/CombatNode/EntityCombatResolver.cs
 [BattleActionSkill]: ../blob/develop/App/BattleSystem/Actions/BattleActionSkill.cs
 [CombatOperation.Builder]: ../blob/develop/App/BattleSystem/Combat/Operation/CombatOperation.cs#L41
+[CombatOperationExecutor]: ../blob/develop/App/BattleSystem/Combat/Operation/CombatOperationExecutor.cs
