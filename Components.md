@@ -3,6 +3,9 @@
 * [Presenter Skill assignment workflow](./presenter-skill-workflow)
 * [Presenter Combat Execution workflow](./presenter-combat-execution)
 
+## Combat
+* [Combat Execution Details](./combat-execution-details)
+
 ## Skills
 * [Targeting Rules](./Skill-Rules)
 * [Enemy Targeting Workflow](./enemy-targeting-workflow)
