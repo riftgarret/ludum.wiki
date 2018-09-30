@@ -13,3 +13,4 @@ Welcome to the ludum wiki! The name Ludum is latin for game and is the Lorem Ips
 * [Free Flowing Ideas](./Free-Flowing-Ideas) to present details that are too dense to appear in project cards.
 * [Art assets]
 * [Battle system]
+* [Battle Log details](./battle-log-details)
