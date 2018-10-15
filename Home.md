@@ -6,6 +6,7 @@ Welcome to the ludum wiki! The name Ludum is latin for game and is the Lorem Ips
 ## Development
 * [Getting started](./Getting-Started-Development)
 * [Testing]
+* [Namespace dependencies](./Namespace-dependencies)
 * [Guidelines](./Development-Guidelines)
 * [Components](./Components)
 
