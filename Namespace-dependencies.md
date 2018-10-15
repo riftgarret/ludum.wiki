@@ -9,4 +9,4 @@ Namespace dependencies are now as follows:
 - `View` should only depend on `Components`
 - `Presenter` basically depends on everything else
 
-* Can probably be removed
+\* Can probably be removed
