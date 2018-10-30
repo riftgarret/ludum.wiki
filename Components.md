@@ -15,6 +15,7 @@
 * [Condition Overview](./condition-overview)
 * [Condition Definitions](./condition-definitions)
 * [Condition Deserialization](./condition-deserialization)
+* [Condition Challenges and TODOS](./condition-challenges)
 
 # Text Log
 * [Combat Log](./combat-log)
