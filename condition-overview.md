@@ -63,3 +63,11 @@ When these expressions are resolved they return a list of results that are conta
 
 ## Requirement
 For lack of a better term, this is to define the countability of what the combination of left side values x right side values. If you have 5 results on the left, and 5 results on the right, this means there can be 25 possible compares as each will be present. The requirement specifies how many conditions that are counted should be true for the condition to evaluate to true. the **Any** keyword requires only 1 condition to be true, (however current implementation will still process every combination instead of pruning and exiting early, this can be improved later). If **All** was specified, then every combination must result to true before it could complete. Finally we can pass our own conditional operator to specify how many conditions must be true via `> 3 Ally.HP > Target.HP` requiring more than 3 allies to have more hp than target.
+
+Additional examples are:
+```
+ANY ENEMY.HP% == 100%
+ALL ALLY.ATK > 1000
+< 3 ENEMY.HP > ALLY.HP
+!= 2 Enemy.HP > Ally.HP
+```
