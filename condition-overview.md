@@ -38,6 +38,28 @@ Where **Enemy** will return a list of UnitModels, **HP%** will turn that list of
 ![Group Expression Explained](https://cdn.discordapp.com/attachments/228996535881433089/506634608230662144/unknown.png)
 
 ### Result type vs return signature
-**IExpression** Pertain a `ExpressionResultType` which is an Enum that specifies the type of object its passing around. As opposed to specifying native object types, these are defined so we can make a distinction when we are passing the same object but they should be treated differently. Examples of this would be strings where one set of values could be class names, and another could be environment effects. Another is when we are making a distinction from processing percentages vs actual raw numbers.
+**IExpression** Pertain a `ExpressionResultType` property which is an Enum that specifies the type of object its passing around. As opposed to specifying native object types, these are defined so we can make a distinction when we are passing the same object but they should be treated differently. Examples of this would be strings where one set of values could be class names, and another could be environment effects. Another is when we are making a distinction from processing percentages vs actual raw numbers.
 
 The other side effect of this approach is that there did not seem to be any clean way to use generics without digging a hole in which you could not expand to handle different types. To get around this, the signature for both getting the result from the expression as well as passing that object as a parameter to the next in its chain are `object`. Making the implementation a little messy but flexible to meet the concerns. Dealing with this we manage our own type safety by comparing `ExpressionResultTypes` on the final expression of the chain.
+
+## Operator
+Operators in the current implementation are specifically boolean ops such as
+```
+= (eq)
+!= (not eq)
+>  (..you should know)
+>=
+<
+<=
+```
+However when reading the literal condition text, those conditions may be applied more than once depending on the mutation of the expression. For example expressions that can return multiple results could be these from the **TargetUnitExpression**:
+```
+Enemy (all enemies)
+All (all allies, self included)
+AllyNotSelf (only allies)
+Any (all units on the battle field)
+```
+When these expressions are resolved they return a list of results that are contained in that expression. However, when reviewing the operator, it is only the final result type and mutation that is compared to the opposite side of the operator. Such that if you did `Ally.HP.Highest > Enemy.HP.Highest` this would technically compare 1 result from either side.
+
+## Requirement
+For lack of a better term, this is to define the countability of what the combination of left side values x right side values. If you have 5 results on the left, and 5 results on the right, this means there can be 25 possible compares as each will be present. The requirement specifies how many conditions that are counted should be true for the condition to evaluate to true. the **Any** keyword requires only 1 condition to be true, (however current implementation will still process every combination instead of pruning and exiting early, this can be improved later). If **All** was specified, then every combination must result to true before it could complete. Finally we can pass our own conditional operator to specify how many conditions must be true via `> 3 Ally.HP > Target.HP` requiring more than 3 allies to have more hp than target.
