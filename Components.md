@@ -13,6 +13,7 @@
 
 ## Conditions
 * [Condition Overview](./condition-overview)
+* [Condition Definitions](./condition-definitions)
 * [Condition Deserialization](./condition-deserialization)
 
 # Text Log
