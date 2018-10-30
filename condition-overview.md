@@ -1,7 +1,15 @@
 ![Condition Overview](https://cdn.discordapp.com/attachments/228996535881433089/506624736445595659/unknown.png)
 
 Conditions are broken down into 3 main components:
-1. **Expressions**: These represent what is being expressed between each period (.). 
+1. **Expressions**: These represent what is being expressed between each period (.). These are not 100% using reflections from the literal string, but in some cases, we are building up the regex syntax for enums from it. (see the [condition syntax page](./condition-deserialization)).
+
+2. **Operator** The operator is defined only to be a conditional operator at this point. 
+
+3. **Requirement** The requirement operator is to put a grouping condition onto our existing operator. This is to allow us to specify if `Enemy.HP > Self.HP` where there is more than 1 result per expression evaluating. So that if we say `Require > 2 Enemy.HP > Self.HP` would evaluate to requiring more than 2 enemies having HP greater than the self. Where Self would be the owner of the condition.
+
+
+The object composition of a condition looks like this:
+![Condition object comp](https://cdn.discordapp.com/attachments/228996535881433089/506822329813172235/unknown.png)
 
 ## **IExpression**
 An expression is a literal text that can be translated into an `IExpression` interface. An expression contains a way for you to pull that object out of your expression logic to be returned to the `ExpressionResolver` class. A full chain of expressions can be resolved as long as they pertain the previous **ExpressionResultType**.
