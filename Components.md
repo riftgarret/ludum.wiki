@@ -11,5 +11,9 @@
 * [Enemy Targeting Workflow](./enemy-targeting-workflow)
 * [PC Targeting Workflow](./pc-targeting-workflow)
 
+## Conditions
+* [Condition Overview](./condition-overview)
+* [Condition Deserialization](./condition-deserialization)
+
 # Text Log
 * [Combat Log](./combat-log)
