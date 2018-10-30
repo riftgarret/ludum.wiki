@@ -1,0 +1,1 @@
+![Condition parser flow](https://cdn.discordapp.com/attachments/228996535881433089/506917739630166036/unknown.png)
