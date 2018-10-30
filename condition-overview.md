@@ -7,9 +7,21 @@ Conditions are broken down into 3 main components:
 
 3. **Requirement** The requirement operator is to put a grouping condition onto our existing operator. This is to allow us to specify if `Enemy.HP > Self.HP` where there is more than 1 result per expression evaluating. So that if we say `Require > 2 Enemy.HP > Self.HP` would evaluate to requiring more than 2 enemies having HP greater than the self. Where Self would be the owner of the condition.
 
-
 The object composition of a condition looks like this:
 ![Condition object comp](https://cdn.discordapp.com/attachments/228996535881433089/506822329813172235/unknown.png)
+
+## Where do conditions exist?
+Conditions can be applied to the following situations:
+* AI Triggers *(when HP < 30, cast heal on self)*
+* AI Filters *(TARGET.HP% < 30%, dont allow this entity to be selected for a skill if HP above 30%)*
+* Action Targeting Constraint *(HP > 0, Heal spell, only allow targets of HP > 0 to be a valid target, similar to AI Filters)*
+* Item Property Triggers *(On DmgEvent.Dmg > 20%, when hp dmg was 20% or more, add crit bonus)*
+
+### Where do the properties exist?
+In the end, these conditions are assigned to something that eventually belongs to an Unit. This allows us to be consistent with evaluating the `UnitTargetExpression.SELF`.
+* AI triggers and AI Filters both belong the to the enemy AI unit.
+* Target constraints, are used when a unit is attempting to target something else, hence the unit owns it.
+* Item Properties belong to Equipment, Buffs and Class Perks, all belonging to that unit.
 
 ## **IExpression**
 An expression is a literal text that can be translated into an `IExpression` interface. An expression contains a way for you to pull that object out of your expression logic to be returned to the `ExpressionResolver` class. A full chain of expressions can be resolved as long as they pertain the previous **ExpressionResultType**.
