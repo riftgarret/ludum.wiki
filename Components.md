@@ -17,5 +17,8 @@
 * [Condition Deserialization](./condition-deserialization)
 * [Condition Challenges and TODOS](./condition-challenges)
 
+## Stats
+* [Stat Formula](./stat-formula)
+
 # Text Log
 * [Combat Log](./combat-log)
