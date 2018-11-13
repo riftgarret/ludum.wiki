@@ -21,7 +21,7 @@ Requirements:
 * Program Input: `IFormulaExpression`
 
 Interface and class definition diagram:
-[Class diagram](https://cdn.discordapp.com/attachments/228996535881433089/512012759546724380/UML_diagram.jpg)
+![Class diagram](https://cdn.discordapp.com/attachments/228996535881433089/512012759546724380/UML_diagram.jpg)
 
 The goal and challenge here is to represent a math formula thats based off something we can define in a literal string so that its structure can be interpreted both for making the calculation, but as well as preserving the values at a tier system.
 
