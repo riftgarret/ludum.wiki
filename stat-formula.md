@@ -3,8 +3,10 @@ From early design, we wanted to be able to capture how damage or healing was cap
 
 I would like to request we can adjust and refine this process so that it is formula based. Again Im going to ask to remove the multiplicative requirement to make this a bit simpler to achieve.
 
-Using HPs as an example, I would to define HPs as such (see [this issue for details](https://github.com/riftgarret/ludum/issues/18):
-```LEVEL * (HP_SCALE + CON_FORMULA) + HP_BUFF ```
+Using HPs as an example, I would to define HPs as such (see [this issue for details](https://github.com/riftgarret/ludum/issues/18)):
+```
+LEVEL * (HP_SCALE + CON_FORMULA) + HP_BUFF 
+```
 
 ## StatFormula class
 
