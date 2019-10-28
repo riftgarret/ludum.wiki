@@ -27,4 +27,4 @@
 * [Combat Log](./combat-log)
 
 ## Data Parsing
-* [Data Workflow[(./data-workflow) 
+* [Data Workflow](./data-workflow) 
