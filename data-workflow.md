@@ -1,0 +1,2 @@
+![](https://cdn.discordapp.com/attachments/491363743637307403/636624638675517450/unknown.png)
+To avoid having multiple 'template' objects. We should be converting Schema objects directly into objects we use in game using the provided diagram for a flow and definition.
