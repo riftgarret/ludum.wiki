@@ -3,7 +3,7 @@
 * <s>[Presenter Skill assignment workflow](./presenter-skill-workflow)</s>
 * <s>[Presenter Combat Execution workflow](./presenter-combat-execution)</s>
 
-# Unit / Character definition
+## Unit / Character definition
 * [Unit definition](./unit-definition)
 
 ## Combat
@@ -23,5 +23,8 @@
 ## Stats
 * [Stat Formula](./stat-formula)
 
-# Text Log
+## Text Log
 * [Combat Log](./combat-log)
+
+## Data Parsing
+* [Data Workflow[(./data-workflow) 
