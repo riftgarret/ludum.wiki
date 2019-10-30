@@ -2,7 +2,7 @@ These items are defined from a player perspective, and not development perspecti
 
 
 ## Stat Chart and Stat Scaling AKA Requirements and Bonuses
-Both Weapons and Armor will have a stat chart which defines how its base stats scale with meeting the requirement to use the equipment. Weapon's will scale their attack range and armor will scale their AC. While we are calling this scaling, another way to perceive it is to think about 'meeting a requirement, and going beyond'. The equipment will contain 3 additional properties that define this behavior.
+Skills, Weapons and Armor will have a stat chart which defines how its base stats scale with meeting the requirement to use the equipment. Weapon's will scale their attack range and armor will scale their AC. While we are calling this scaling, another way to perceive it is to think about 'meeting a requirement, and going beyond'. The equipment will contain 3 additional properties that define this behavior.
 
 1. **Stat Requirement Number**: This is the requirement to use the item at its desired 100% efficiency.
 2. **Stat Requirement Ratings**: This is a subset of Character attributes that are pulled in based on their percentage to sum up and meet the *Stat Requirement Number*.
@@ -27,29 +27,74 @@ This would mean we could potentially use str or dex combined to meet the require
 ### Implementation of Stat Scaling
 To keep things simple for implementation, I think we can just define each 'type' of weapon or armor to use the same stat scaling rules for generating except in cases we wish to override.
 
-## Damage Type
+## Damage Type / Resistances
 <code>[Slash, Pierce, Crush, Fire, Lightning, Cold]</code>
 
-## Resistance types:
-<code>[Slash, Pierce, Crush | Fire, Lightning, Cold]</code>
+## Skill Definition
+Skills should be defined as such:
+<code>
+Action Time
+Combat Rounds (n turns during execution phase)
+Stat adjustments
+Stat Map
+</code>
 
-## Physical resistance types
-<code>[Slash, Pierce, Crush]</code>
+**Combat Rounds**:
+<code>
+Execution Time
+Operation Type
+Operation Params { Weapon1: weaponType: katana, dmgType: Slashing }  (round 2: {weapon2: dmg type: slashing}]
+Weapon
+</code>
 
-## Weapon Damage
-Weapons have a damage range, weight, weapon type and a Stat scaling chart. 
-* Simplest of weapons: Dagger, 3-5 damage 2 weight. requirement 0 DEX, Max = 10, overflow 5 dmg, [100% dex scaling]
+The skill configuration from weapon params should also be able to extract out the requirements to use it based on weapon needs. 
 
-The damage range should be set based on the level of weapon and rarity or importance.
-Weapon damage should appear modified once equipped. Each character will be assigned a weapon proficiency table which indicates the damage scale of weapons going from a system of 'POOR: 50% original weapon dmg' to 'S: 200% weapon dmg'. Additionally, weapons will have a STAT scaling tree assigned to them to further improve or decrease damage. These stats will reflect the Characters Base Stats (STR, DEX, AGI, ...). Most items will follow a common flow being, daggers have a higher dex rating than str, and big massive weapons will have a higher str rating than anything else, very Dark Souls-ish.
+Example idea:
+<code>
+Cross Slash: Attack an opponent with 2 slashing weapons at the same time.
+Requirements: Both Weapons slashing, first hit will come from katana.
+Stat Scaling: Str, Dex
+Slash Damage: 100
+</code>
 
-The Calculated Weapon damage
+## Weapon Definition
+Weapons have a damage range, weight, weapon type and a Stat scaling chart and a set of 'damage types'. 
+Example: 
+<code>
+Flame Dagger
+3-5 damage 
+2 weight. 
+requirement 0 DEX, Max = 10, overflow 5 dmg, [100% dex scaling]
+Damage Type: [Pierce, Slash, Fire]
+</code>
+
+* <code>Flame Dagger</code>: Weapon type: Dagger
+* <code>3-5 damage</code>: The weapon range
+* <code>2 weight</code>: Weight which will impact turn speed for char
+* <code>requirement 0 DEX, Max = 10, overflow 5 dmg, [100% dex scaling]</code>: Stat Chart for damage scaling. This weapon only grows with DEX stat.
+* <code>Damage Type: [Pierce, Slash, Fire]</code>: These are the available attack types that can be used with skills.
+
+Example: 
+<code>
+Mages Staff
+3-5 damage 
+2 weight. 
+requirement 0 DEX, Max = 10, overflow 5 dmg, [100% int, 100% wis scaling]
+Damage Type: [Fire, Cold, Lightning]
+</code>
+
+This example shows that this mage staff enables the character to cast fire, lightning and ice spells.
 
 ## Armor Defense
-Armor will contain a set of AC values that compose the defenses being used, Weight, Slot, Type and Stat scaling chart.
-* Simple Leather(Type) Chest(Slot), 1 KG (Weight), 42 AC, [100% dex, 50% str] scaling. (In this example 
+Armor will contain a set of AC values that compose the set of defenses being used, Weight, Slot, Type and Stat scaling chart.
+* Simple Leather(Type) Chest(Slot), 1 KG (Weight), [Slash: 42, Crush: 40, Pierce, 10, Lightning: 40, Fire: 10, Cold: 10]  AC, [100% dex, 50% str] scaling. 
 
-Armor will behave similar to weapons that they
 
 ## Base Stats
-* STR - 
+(TODO, find base meaningful attributes to put on these)
+* STR - FIRE, CRUSH resistance,  Equipment load max, 
+* CON - COLD, CRUSH, HP increase
+* DEX - SLASH, LIGHTNING, 
+* AGI - SLASH, PIERCE 
+* WIS - COLD, FIRE
+* INT - LIGHTNING, PIERCE, 
