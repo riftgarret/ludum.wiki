@@ -27,6 +27,15 @@ This would mean we could potentially use str or dex combined to meet the require
 ### Implementation of Stat Scaling
 To keep things simple for implementation, I think we can just define each 'type' of weapon or armor to use the same stat scaling rules for generating except in cases we wish to override.
 
+## Damage Type
+<code>[Slash, Pierce, Crush, Fire, Lightning, Cold]</code>
+
+## Resistance types:
+<code>[Slash, Pierce, Crush | Fire, Lightning, Cold]</code>
+
+## Physical resistance types
+<code>[Slash, Pierce, Crush]</code>
+
 ## Weapon Damage
 Weapons have a damage range, weight, weapon type and a Stat scaling chart. 
 * Simplest of weapons: Dagger, 3-5 damage 2 weight. requirement 0 DEX, Max = 10, overflow 5 dmg, [100% dex scaling]
@@ -36,14 +45,8 @@ Weapon damage should appear modified once equipped. Each character will be assig
 
 The Calculated Weapon damage
 
-## Weapon Damage Type
-<code>[Slash, Pierce, Crush]</code>
-
-## Physical resistance types
-<code>[Slash, Pierce, Crush]</code>
-
 ## Armor Defense
-Armor will contain a AC value, Weight, Slot, Type and Stat scaling chart.
+Armor will contain a set of AC values that compose the defenses being used, Weight, Slot, Type and Stat scaling chart.
 * Simple Leather(Type) Chest(Slot), 1 KG (Weight), 42 AC, [100% dex, 50% str] scaling. (In this example 
 
 Armor will behave similar to weapons that they
