@@ -4,7 +4,9 @@
 * <s>[Presenter Combat Execution workflow](./presenter-combat-execution)</s>
 
 ## Unit / Character definition
-* [Unit definition](./unit-definition)
+* [Unit definition](./unit-definition) How it should cascade in a tree structure.
+* [Stat defintions](./stat-definitions) How stats should relate to game mechanics.
+
 
 ## Combat
 * [Combat Execution Details](./combat-execution-details)
