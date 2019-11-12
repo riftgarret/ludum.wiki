@@ -6,6 +6,7 @@
 ## Unit / Character definition
 * [Unit definition](./unit-definition) How it should cascade in a tree structure.
 * [Stat defintions](./stat-definitions) How stats should relate to game mechanics.
+* [Combat Stats](./combat-stats) How to think about stats effecting damage calculations
 
 
 ## Combat
