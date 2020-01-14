@@ -106,3 +106,12 @@ Armor will contain a set of AC values that compose the set of defenses being use
 * WIS - COLD, FIRE
 * INT - LIGHTNING, PIERCE, 
 ```
+
+# Fine grain stat attribute categories:
+### Damage
+* Damage Scale (ie: 20%, Fire Damage Scaling, Weapon Stat Scaling)
+* Damage Raw (ie. 34)
+* Penetration Scale (15%)
+## Defense
+* Resistance Scale (ie: 15% less pierce damage, physical resists, all resists)
+* Reduction Additive (15 armor, applied after resist)
